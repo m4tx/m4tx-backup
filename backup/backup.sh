@@ -15,7 +15,16 @@ fi
 BACKUP_PATHS=(/etc /home /root)
 if [[ -d /var/lib/docker ]]; then
   BACKUP_PATHS+=(/var/lib/docker)
-  EXTRA_ARGS=(--glob='!/var/lib/docker/overlay2')
+  EXTRA_ARGS=(
+    --glob='!/var/lib/docker/buildkit'
+    --glob='!/var/lib/docker/image'
+    --glob='!/var/lib/docker/network'
+    --glob='!/var/lib/docker/overlay2'
+    --glob='!/var/lib/docker/plugins'
+    --glob='!/var/lib/docker/runtimes'
+    --glob='!/var/lib/docker/swarm'
+    --glob='!/var/lib/docker/tmp'
+  )
 else
   EXTRA_ARGS=()
 fi
