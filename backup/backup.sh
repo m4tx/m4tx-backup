@@ -20,5 +20,5 @@ else
   EXTRA_ARGS=()
 fi
 
-rustic --log-level=debug -P "$BACKUP_CONF_PATH" -P "$SCRIPT_DIR/rustic.toml" backup --no-scan "${BACKUP_PATHS[@]}" --tag=auto "${EXTRA_ARGS[@]}" \
+NO_COLOR=1 rustic --log-level=debug -P "$BACKUP_CONF_PATH" -P "$SCRIPT_DIR/rustic.toml" backup --no-scan "${BACKUP_PATHS[@]}" --tag=auto "${EXTRA_ARGS[@]}" 2>&1 \
   | awk '!/^\[DEBUG\] unchanged / { print; fflush() }'
