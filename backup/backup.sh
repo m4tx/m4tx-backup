@@ -64,9 +64,10 @@ fi
 restic \
   backup \
   "${BACKUP_PATHS[@]}" \
-  --verbose \
+  -vv \
   --one-file-system \
   --no-scan \
   --tag=$BACKUP_TAG \
   "${BACKUP_EXCLUDES[@]}" \
-  --exclude-caches
+  --exclude-caches \
+  | awk '!/^unchanged / { print; fflush() }'
