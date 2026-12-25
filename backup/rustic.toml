@@ -39,6 +39,15 @@ globs = [
   "!/home/*/.mozilla/firefox/*/storage/default/*/cache",
   # Utterly broken stuff
   "!/home/*/.config/discord/",  # stores executables and assets all over the place
+  # Docker runtime/cache dirs
+  "!/var/lib/docker/buildkit",
+  "!/var/lib/docker/image",
+  "!/var/lib/docker/network",
+  "!/var/lib/docker/overlay2",
+  "!/var/lib/docker/plugins",
+  "!/var/lib/docker/runtimes",
+  "!/var/lib/docker/swarm",
+  "!/var/lib/docker/tmp",
 ]
 
 [forget]

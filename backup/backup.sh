@@ -15,19 +15,7 @@ fi
 BACKUP_PATHS=(/etc /home /root)
 if [[ -d /var/lib/docker ]]; then
   BACKUP_PATHS+=(/var/lib/docker)
-  EXTRA_ARGS=(
-    --glob='!/var/lib/docker/buildkit'
-    --glob='!/var/lib/docker/image'
-    --glob='!/var/lib/docker/network'
-    --glob='!/var/lib/docker/overlay2'
-    --glob='!/var/lib/docker/plugins'
-    --glob='!/var/lib/docker/runtimes'
-    --glob='!/var/lib/docker/swarm'
-    --glob='!/var/lib/docker/tmp'
-  )
-else
-  EXTRA_ARGS=()
 fi
 
-NO_COLOR=1 rustic --log-level=debug -P "$BACKUP_CONF_PATH" -P "$SCRIPT_DIR/rustic.toml" backup --no-scan "${BACKUP_PATHS[@]}" --tag=auto "${EXTRA_ARGS[@]}" 2>&1 \
+NO_COLOR=1 rustic --log-level=debug -P "$BACKUP_CONF_PATH" -P "$SCRIPT_DIR/rustic.toml" backup --no-scan "${BACKUP_PATHS[@]}" --tag=auto 2>&1 \
   | awk '!/^\[DEBUG\] unchanged / { print; fflush() }'
