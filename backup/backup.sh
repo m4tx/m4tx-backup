@@ -39,6 +39,8 @@ BACKUP_EXCLUDES=(
   --exclude='/home/*/.npm'
   --exclude='/home/*/.copilot/logs'
   --exclude='/home/*/.wine/drive_c/windows'
+  # Flatpak app caches
+  --exclude='/home/*/.var/app/*/cache'
   # Chromium/Electron app caches
   --exclude='/home/*/.config/*/Cache'
   --exclude='/home/*/.config/*/Code Cache'
