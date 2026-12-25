@@ -29,7 +29,7 @@ cat >/etc/systemd/system/backup.service <<EOF
 Description=Backup with Restic
 OnFailure=failure-notification@%n.service
 
-StartLimitIntervalSec=1h
+StartLimitIntervalSec=2h
 StartLimitBurst=3
 
 [Service]
