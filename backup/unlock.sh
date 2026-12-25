@@ -3,7 +3,7 @@
 set -e -o pipefail
 
 if [ "$#" -lt 1 ]; then
-  echo "Usage: $0 <backup_conf> [unlock_options...]"
+  echo "Usage: $0 <repo_toml> [unlock_options...]"
   exit 1
 fi
 
@@ -18,13 +18,4 @@ if [[ "$PERMS" != "$EXPECTED_PERMS" ]]; then
   exit 1
 fi
 
-source "$BACKUP_CONF_PATH"
-export RESTIC_REPOSITORY RESTIC_PASSWORD
-if [[ -v AWS_ACCESS_KEY_ID ]]; then
-  export AWS_ACCESS_KEY_ID
-fi
-if [[ -v AWS_SECRET_ACCESS_KEY ]]; then
-  export AWS_SECRET_ACCESS_KEY
-fi
-
-restic unlock "$@"
+rustic -P "$BACKUP_CONF_PATH" unlock "$@"

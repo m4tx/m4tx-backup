@@ -2,12 +2,11 @@
 
 set -e -o pipefail
 
-if [[ $EUID -ne 0 ]];
-then
-    exec sudo --preserve-env=BACKUP_CONF_PATH /bin/bash "$0" "$@"
+if [[ $EUID -ne 0 ]]; then
+  exec sudo --preserve-env=BACKUP_CONF_PATH /bin/bash "$0" "$@"
 fi
 
-BACKUP_CONF_PATH="${BACKUP_CONF_PATH:-/etc/backup.conf}"
+BACKUP_CONF_PATH="${BACKUP_CONF_PATH:-/etc/rustic/backup.toml}"
 EXPECTED_PERMS="400"
 PERMS=$(stat -c '%a' "$BACKUP_CONF_PATH")
 
@@ -16,13 +15,4 @@ if [[ "$PERMS" != "$EXPECTED_PERMS" ]]; then
   exit 1
 fi
 
-source "$BACKUP_CONF_PATH"
-export RESTIC_REPOSITORY RESTIC_PASSWORD
-if [[ -v AWS_ACCESS_KEY_ID ]]; then
-  export AWS_ACCESS_KEY_ID
-fi
-if [[ -v AWS_SECRET_ACCESS_KEY ]]; then
-  export AWS_SECRET_ACCESS_KEY
-fi
-
-sudo -u restic -HE restic "$@"
+sudo -u restic -HE rustic -P "$BACKUP_CONF_PATH" "$@"

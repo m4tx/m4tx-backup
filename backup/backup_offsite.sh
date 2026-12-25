@@ -3,7 +3,7 @@
 set -e -o pipefail
 
 if [ "$#" -ne 2 ]; then
-  echo "Usage: $0 <source_backup_conf> <offsite_backup_conf>"
+  echo "Usage: $0 <source_repo_toml> <offsite_repo_toml>"
   exit 1
 fi
 
@@ -24,19 +24,6 @@ for CONF in "$SOURCE_CONF_PATH" "$OFFSITE_CONF_PATH"; do
   fi
 done
 
-# We use a subshell to avoid clashing variables if they have the same names
-SOURCE_REPO=$(source "$SOURCE_CONF_PATH"; echo "$RESTIC_REPOSITORY")
-SOURCE_PASSWORD=$(source "$SOURCE_CONF_PATH"; echo "$RESTIC_PASSWORD")
-
-source "$OFFSITE_CONF_PATH"
-export RESTIC_REPOSITORY RESTIC_PASSWORD
-if [[ -v AWS_ACCESS_KEY_ID ]]; then
-  export AWS_ACCESS_KEY_ID
-fi
-if [[ -v AWS_SECRET_ACCESS_KEY ]]; then
-  export AWS_SECRET_ACCESS_KEY
-fi
-
 BACKUP_TAG=auto
 KEEP_LAST=7
 
@@ -49,26 +36,21 @@ RETENTION_YEARS=2
 # already be present offsite from a one-time initial full copy, and the
 # forget policy below prunes it in place without needing to re-copy it.
 readarray -t LATEST_SNAPSHOT_IDS < <(
-  restic -r "$SOURCE_REPO" --password-file <(echo -n "$SOURCE_PASSWORD") \
-    snapshots --tag $BACKUP_TAG --latest $KEEP_LAST --json |
-    grep -oP '"id":"\K[0-9a-f]+'
+  rustic -P "$SOURCE_CONF_PATH" snapshots --filter-tags=$BACKUP_TAG --json |
+    grep -oP '"id":"\K[0-9a-f]+' | tail -n "$KEEP_LAST"
 )
 
-# Copy snapshots from local to offsite
-echo "Copying snapshots from $SOURCE_REPO to $RESTIC_REPOSITORY..."
-restic copy \
-  --verbose \
-  --from-repo "$SOURCE_REPO" \
-  --from-password-file <(echo -n "$SOURCE_PASSWORD") \
-  "${LATEST_SNAPSHOT_IDS[@]}"
+echo "Copying snapshots from $SOURCE_CONF_PATH to $OFFSITE_CONF_PATH..."
+if [[ ${#LATEST_SNAPSHOT_IDS[@]} -gt 0 ]]; then
+  rustic -P "$SOURCE_CONF_PATH" copy --target "$OFFSITE_CONF_PATH" "${LATEST_SNAPSHOT_IDS[@]}"
+fi
 
-restic forget \
-  --verbose \
-  --tag $BACKUP_TAG \
+rustic -P "$OFFSITE_CONF_PATH" forget \
+  --filter-tags=$BACKUP_TAG \
   --prune \
-  --keep-daily $RETENTION_DAYS \
-  --keep-weekly $RETENTION_WEEKS \
-  --keep-monthly $RETENTION_MONTHS \
-  --keep-yearly $RETENTION_YEARS
+  --keep-daily=$RETENTION_DAYS \
+  --keep-weekly=$RETENTION_WEEKS \
+  --keep-monthly=$RETENTION_MONTHS \
+  --keep-yearly=$RETENTION_YEARS
 
-restic check
+rustic -P "$OFFSITE_CONF_PATH" check

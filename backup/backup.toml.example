@@ -1,0 +1,3 @@
+[repository]
+repository = "rest:https://<user>:<password>@backup.example.com/<repo>/"
+password = "<PASSWORD>"

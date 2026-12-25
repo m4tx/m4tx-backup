@@ -57,8 +57,9 @@ EOF
 systemctl daemon-reload
 systemctl enable --now backup.timer
 
-BACKUP_CONF_PATH=/etc/backup.conf
-cp -n "${SCRIPT_DIR}"/backup/backup.conf.example "$BACKUP_CONF_PATH"
+mkdir -p /etc/rustic
+BACKUP_CONF_PATH=/etc/rustic/backup.toml
+cp -n "${SCRIPT_DIR}"/backup/backup.toml.example "$BACKUP_CONF_PATH"
 cp -n "${SCRIPT_DIR}"/ntfy.conf.example "/etc/ntfy.conf"
 
 chown -R restic:restic /opt/m4tx-backup

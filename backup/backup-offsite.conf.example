@@ -1,2 +1,0 @@
-RESTIC_REPOSITORY="sftp:<user>@<host>:/backup-offsite"
-RESTIC_PASSWORD="<PASSWORD>"

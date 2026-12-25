@@ -1,0 +1,50 @@
+[backup]
+one-file-system = true
+exclude-if-present = ["CACHEDIR.TAG"]
+globs = [
+  "!/home/*/projects/",
+  "!/home/*/Projects/",
+  "!/home/*/Programs/",
+  "!/home/*/Games/",
+  "!/home/*/.local/share",
+  "!/home/*/Videos/",
+  "!/home/*/.cache",
+  "!/home/*/Downloads/",
+  "!/home/*/.debug/",
+  "!/home/*/.rustup/",
+  "!/home/*/.cargo/",
+  "!/home/*/go/pkg/mod",
+  "!/home/*/.espressif/tools",
+  "!/home/*/.espressif/dist",
+  "!/home/*/.ollama/models",
+  "!/home/*/.lmstudio/models",
+  "!/home/*/java_error_in_*.hprof",
+  "!/home/*/Music/",
+  "!/home/*/.npm",
+  "!/home/*/.copilot/logs",
+  "!/home/*/.wine/drive_c/windows",
+  # Flatpak app caches
+  "!/home/*/.var/app/*/cache",
+  # Chromium/Electron app caches
+  "!/home/*/.config/*/Cache",
+  "!/home/*/.config/*/Code Cache",
+  "!/home/*/.config/*/GPUCache",
+  "!/home/*/.config/*/DawnGraphiteCache",
+  "!/home/*/.config/*/DawnWebGPUCache",
+  "!/home/*/.config/*/Service Worker/CacheStorage",
+  # Firefox telemetry, sync logs, and per-site Cache API storage
+  "!/home/*/.mozilla/firefox/*/datareporting",
+  "!/home/*/.mozilla/firefox/*/saved-telemetry-pings",
+  "!/home/*/.mozilla/firefox/*/weave/logs",
+  "!/home/*/.mozilla/firefox/*/storage/default/*/cache",
+  # Utterly broken stuff
+  "!/home/*/.config/discord/",  # stores executables and assets all over the place
+]
+
+[forget]
+filter-tags = ["auto"]
+prune = true
+keep-daily = 14
+keep-weekly = 8
+keep-monthly = 12
+keep-yearly = 10
