@@ -51,6 +51,8 @@ BACKUP_EXCLUDES=(
   --exclude='/home/*/.mozilla/firefox/*/saved-telemetry-pings'
   --exclude='/home/*/.mozilla/firefox/*/weave/logs'
   --exclude='/home/*/.mozilla/firefox/*/storage/default/*/cache'
+  # Utterly broken stuff
+  --exclude='/home/*/.config/discord/'  # stores executables and assets all over the place
 )
 if [[ -d /var/lib/docker ]]; then
   BACKUP_PATHS+=(/var/lib/docker)
