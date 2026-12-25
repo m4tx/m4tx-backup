@@ -79,4 +79,5 @@ systemctl daemon-reload
 systemctl enable --now backup-cleanup@backup.timer
 systemctl enable --now backup-offsite@backup.timer
 
-cp -n "${SCRIPT_DIR}"/backup/backup-offsite.conf.example "/etc/backup-offsite.conf"
+mkdir -p /etc/rustic
+cp -n "${SCRIPT_DIR}"/backup/offsite.toml.example "/etc/rustic/backup-offsite.toml"
